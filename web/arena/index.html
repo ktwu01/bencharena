@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arena · BenchArena</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+<body data-page="arena">
+<header><nav><a class="brand" href="/">BenchArena</a><a href="/">Benchmark catalog ↗</a></nav></header>
+<main>
+<section class="hero">
+  <p class="eyebrow">BENCHMARK MATCHUP</p>
+  <h1>Which benchmark<br>would you run?</h1>
+  <p>Compare two benchmarks in the same field and vote for the one you would use to evaluate a model.</p>
+</section>
+<section class="panel">
+  <div class="filters"><label>Field<select id="field"></select></label><button id="shuffle" disabled>Draw a new pair</button></div>
+  <div id="pair" class="pair"></div>
+  <div id="account"></div>
+  <div id="choices" hidden><button data-choice="left">Choose A</button> <button data-choice="right">Choose B</button> <button data-choice="tie">Tie</button> <button data-choice="neither">Neither</button></div>
+  <button id="show-results" hidden>Show votes for this matchup</button>
+  <p id="arena-status" role="status">Loading benchmarks…</p>
+</section>
+<section class="panel">
+  <h2>Community standings</h2>
+  <p>Standings show the share of decisive votes each benchmark won in this field. Opponents and vote counts vary.</p>
+  <button id="standings-button">Load standings</button>
+  <div id="standings" role="status"></div>
+</section>
+</main>
+<footer>Catalog from <a href="https://benchmarkradar.ai/">Benchmark Radar</a> · <a href="/citations.txt">Data and citations</a></footer>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{name}} · BenchArena</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+<body data-page="bench" data-slug="{{slug}}">
+<header><nav><a class="brand" href="/">BenchArena</a><a href="/arena/">Arena ↗</a></nav></header>
+<main>
+<section class="hero">
+  <a href="/">← Benchmark catalog</a>
+  <p class="eyebrow">{{direction}}</p>
+  <h1>{{name}}</h1>
+  <p>{{description}}</p>
+  <a href="https://benchmarkradar.ai/benchmarks/{{slug}}/">Sources and reported model scores ↗</a>
+</section>
+<section class="panel">
+  <h2>Community reviews</h2>
+  <p id="review-summary">See ratings and field notes from community members.</p>
+  <button id="load-reviews">Read reviews</button>
+  <div id="reviews"></div>
+</section>
+<section class="panel">
+  <h2>Share your experience</h2>
+  <div id="account"></div>
+  <form id="review-form" hidden>
+    <div class="filters"><label>Rating<select name="rating" required><option value="">Choose 1–5 stars</option><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select></label>
+    <label>Experience<select name="experience" required><option value="">Choose your experience</option><option value="ran">I ran it</option><option value="read">I reviewed the materials</option><option value="maintainer">I maintain or helped create it</option></select></label></div>
+    <label>Review<textarea name="body" required minlength="10" maxlength="2000" rows="5" placeholder="What did it measure well? What should someone know before using it?"></textarea></label>
+    <label>Evidence link <span>(optional)</span><input name="evidence" type="url" maxlength="1000" placeholder="https://"></label>
+    <button>Save my review</button>
+    <p id="review-status" role="status"></p>
+  </form>
+</section>
+</main>
+<footer>Catalog from <a href="https://benchmarkradar.ai/">Benchmark Radar</a> · <a href="/citations.txt">Data and citations</a></footer>
+</body>
+</html>

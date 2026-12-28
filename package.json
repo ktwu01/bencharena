@@ -1,0 +1,12 @@
+{
+  "name": "bencharena",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python3 scripts/build.py",
+    "dev": "wrangler dev",
+    "check": "node --check worker/index.js && node --check worker/auth.js && node --check web/app.js",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {"wrangler": "^4.0.0"}
+}

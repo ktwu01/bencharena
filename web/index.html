@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BenchArena · Find an AI benchmark</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+<body data-page="catalog">
+<header><nav><a class="brand" href="/">BenchArena</a><a href="/arena/">Arena ↗</a></nav></header>
+<main>
+<section class="hero">
+  <p class="eyebrow">AI BENCHMARK COMMUNITY</p>
+  <h1>Find a benchmark<br>worth running.</h1>
+  <p>Read how benchmarks hold up in practice. Share what happened when you ran one.</p>
+</section>
+<section aria-label="Benchmark catalog">
+  <div class="filters"><label>Search benchmarks<input id="search" type="search" placeholder="Try SWE-bench or GPQA"></label><label>Field<select id="field"><option value="">All fields</option></select></label></div>
+  <p id="count" role="status">Loading catalog…</p>
+  <ul id="list" class="catalog"></ul>
+  <button id="more" hidden>Show more benchmarks</button>
+</section>
+</main>
+<footer>Catalog from <a href="https://benchmarkradar.ai/">Benchmark Radar</a> · <a href="/citations.txt">Data and citations</a><span id="snapshot"></span></footer>
+</body>
+</html>
