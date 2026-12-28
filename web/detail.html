@@ -3,7 +3,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{name}} · BenchArena</title>
+<link rel="canonical" href="https://bencharena.org/bench/{{slug}}/">
 <link rel="stylesheet" href="/style.css">
+<script src="/clarity.js" defer data-project="1000c1rdifj"></script>
 <script type="module" src="/app.js"></script>
 <body data-page="bench" data-slug="{{slug}}">
 <header><nav><a class="brand" href="/">BenchArena</a><a href="/arena/">Arena ↗</a></nav></header>
@@ -15,13 +17,13 @@
   <p>{{description}}</p>
   <a href="https://benchmarkradar.ai/benchmarks/{{slug}}/">Sources and reported model scores ↗</a>
 </section>
-<section class="panel">
+<section class="panel" data-clarity-mask="true">
   <h2>Community reviews</h2>
   <p id="review-summary">See ratings and field notes from community members.</p>
   <button id="load-reviews">Read reviews</button>
   <div id="reviews"></div>
 </section>
-<section class="panel">
+<section class="panel" data-clarity-mask="true">
   <h2>Share your experience</h2>
   <div id="account"></div>
   <form id="review-form" hidden>

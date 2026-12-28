@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /api/
+Disallow: /_data/
+Sitemap: https://bencharena.org/sitemap.xml
