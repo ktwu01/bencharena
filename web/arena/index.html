@@ -3,7 +3,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arena · BenchArena</title>
+<link rel="canonical" href="https://bencharena.org/arena/">
 <link rel="stylesheet" href="/style.css">
+<script src="/clarity.js" defer data-project="1000c1rdifj"></script>
 <script type="module" src="/app.js"></script>
 <body data-page="arena">
 <header><nav><a class="brand" href="/">BenchArena</a><a href="/">Benchmark catalog ↗</a></nav></header>
@@ -16,7 +18,7 @@
 <section class="panel">
   <div class="filters"><label>Field<select id="field"></select></label><button id="shuffle" disabled>Draw a new pair</button></div>
   <div id="pair" class="pair"></div>
-  <div id="account"></div>
+  <div id="account" data-clarity-mask="true"></div>
   <div id="choices" hidden><button data-choice="left">Choose A</button> <button data-choice="right">Choose B</button> <button data-choice="tie">Tie</button> <button data-choice="neither">Neither</button></div>
   <button id="show-results" hidden>Show votes for this matchup</button>
   <p id="arena-status" role="status">Loading benchmarks…</p>

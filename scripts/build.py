@@ -10,11 +10,13 @@ import time
 import urllib.request
 import zipfile
 from pathlib import Path
+from xml.etree.ElementTree import Element, ElementTree, SubElement
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "web"
 DIST = ROOT / "dist"
 MANIFEST = "https://benchmarkradar.ai/data/cli/manifest.json"
+SITE = "https://bencharena.org"
 
 
 def download(url):
@@ -93,6 +95,10 @@ def main():
         "benchmarks": catalog,
     }, ensure_ascii=False), encoding="utf-8")
     (stage / "citations.txt").write_bytes(citation)
+    sitemap = Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
+    for path in ["/", "/arena/", *(f"/bench/{item[0]}/" for item in catalog)]:
+        SubElement(SubElement(sitemap, "url"), "loc").text = SITE + path
+    ElementTree(sitemap).write(stage / "sitemap.xml", encoding="utf-8", xml_declaration=True)
     if DIST.exists():
         shutil.rmtree(DIST)
     stage.rename(DIST)
