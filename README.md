@@ -25,7 +25,9 @@ Use Workers Free with Static Assets and D1. All catalog pages and search assets 
 6. Register a GitHub OAuth app with callback `https://bencharena.org/api/auth/callback`. Store its client ID and client secret using `npx wrangler secret put GITHUB_CLIENT_ID --config production.local.jsonc` and `npx wrangler secret put GITHUB_CLIENT_SECRET --config production.local.jsonc`.
 7. For a preview OAuth test, use a separate OAuth app and set `BENCHARENA_PUBLIC_ORIGIN` to the assigned Workers preview origin before generating the config.
 8. Copy the active DNS records to Cloudflare. Set the assigned nameservers at Spaceship and add `bencharena.org` as a Worker custom domain. Retain the current redirect until the preview passes.
-9. Set the repository variables `CLOUDFLARE_ACCOUNT_ID`, `BENCHARENA_D1_ID`, and `CLOUDFLARE_READY=true`. Set the repository secret `CLOUDFLARE_API_TOKEN` with deployment and D1 permissions. The deployment workflow rebuilds from Radar daily.
+9. Set the repository variables `CLOUDFLARE_ACCOUNT_ID`, `BENCHARENA_D1_ID`, and `CLOUDFLARE_READY=true`. Store a deployment token scoped to the BenchArena Worker as the repository secret `CLOUDFLARE_API_TOKEN`. The deployment workflow rebuilds from Radar daily.
+
+Apply new D1 migrations with an operator credential before merging a deployment that depends on them. The scheduled workflow uses the deployed schema.
 
 ## Community moderation
 
